@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Registration Desk Game - FCFS Only</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 440px;
+      margin: 48px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(38, 176, 224, 0.12), 0 2px 6px rgba(0,0,0,0.10);
+      padding: 30px 24px 18px 24px;
+    }
+    h2 {
+      text-align: center;
+      color: #23a7df;
+      letter-spacing: 1px;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0 24px 0;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    input, button {
+      border-radius: 8px;
+      border: 1px solid #d4eaf7;
+      padding: 10px;
+      font-size: 1em;
+      margin-bottom: 6px;
+    }
+    input { flex: 2; }
+    button {
+      flex: 1;
+      background: #23a7df;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #1482a8; }
+    .queue-section {
+      background: #f4f9fd;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 5px rgba(31,183,221,0.05);
+      margin-bottom: 18px;
+      min-height: 60px;
+    }
+    .patient-card {
+      display: flex;
+      align-items: center;
+      background: #f2fff7;
+      border-left: 5px solid #23a7df;
+      padding: 8px 18px;
+      margin: 7px 8px 0 0;
+      border-radius: 7px;
+      box-shadow: 0 1px 3px rgba(50, 223, 163, 0.08);
+      min-width: 120px;
+      font-size: 1em;
+      color: #168264;
+      font-weight: 500;
+      position: relative;
+      transition: background 0.2s;
+      gap: 12px;
+    }
+    .serial-number {
+      display: inline-block;
+      background: #23a7df;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      text-align: center;
+      line-height: 30px;
+      border-radius: 50%;
+      font-size: 1em;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    .actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 17px;
+    }
+    .label {
+      font-size: 1.08em;
+      color: #2684bd;
+      margin-bottom: 3px;
+      font-weight: 500;
+    }
+    .doctor-section {
+      text-align: center;
+      background: #ffedf3;
+      border-radius: 11px;
+      margin-top: 9px;
+      padding: 14px 6px;
+      font-size: 1.09em;
+      color: #c14975;
+      min-height: 36px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🏥 Hospital Registration Desk Game (FCFS)</h2>
+    <form id="patientForm" autocomplete="off">
+      <input type="text" id="patientName" placeholder="Patient Name" required>
+      <button type="submit">Register</button>
+    </form>
+    <div class="label">Waiting Room Queue:</div>
+    <div class="queue-section" id="queue"></div>
+    <div class="actions">
+      <button onclick="serveNext()">Serve Next Patient</button>
+      <button onclick="resetQueue()">Clear All</button>
+    </div>
+    <div class="label" style="margin-top:12px;">Doctor's Room:</div>
+    <div class="doctor-section" id="doctor"></div>
+  </div>
+  <script>
+    let patients = [];
+    let serial = 1;
+    let lastServed = null;
+
+    function addPatient(name) {
+      patients.push({name, serial: serial++});
+      updateQueue();
+    }
+
+    document.getElementById("patientForm").onsubmit = function(e){
+      e.preventDefault();
+      const name = document.getElementById("patientName").value.trim();
+      if(name === "") return;
+      addPatient(name);
+      this.reset();
+    };
+
+    function serveNext() {
+      if(patients.length === 0) {
+        document.getElementById("doctor").textContent = "No patients in queue.";
+        return;
+      }
+      if (lastServed) {
+        alert("Patient " + lastServed.name + " (Serial " + lastServed.serial + ") has been served.");
+      }
+      lastServed = patients.shift();
+      updateQueue();
+      document.getElementById("doctor").textContent =
+        `👩‍⚕️ Treating: ${lastServed.name} (Serial ${lastServed.serial})`;
+    }
+
+    function updateQueue() {
+      let queueDiv = document.getElementById("queue");
+      if(patients.length === 0){
+        queueDiv.innerHTML = "<span style='color:#bcbcbc'>No patients in queue.</span>";
+        return;
+      }
+      queueDiv.innerHTML = patients.map(p =>
+        `<span class="patient-card">
+           <span class="serial-number">${p.serial}</span>
+           ${p.name}
+         </span>`
+      ).join('');
+    }
+
+    function resetQueue() {
+      patients = [];
+      serial = 1;
+      lastServed = null;
+      updateQueue();
+      document.getElementById("doctor").textContent = "";
+    }
+
+    // Initial display
+    updateQueue();
+  </script>
+</body>
+</html>

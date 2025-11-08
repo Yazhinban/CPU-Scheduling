@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operating Systems: CPU Scheduling Algorithms</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="main-header">
+    <h1 class="main-title">Operating Systems: CPU Scheduling Algorithms</h1>
+  </header>
+  <main>
+    <section id="main-menu" class="centered-section">
+      <h2 class="page-subheading">CPU Scheduling Algorithms</h2>
+      <div class="button-grid">
+        <button onclick="showAlgo('fcfs')">FCFS</button>
+        <button onclick="showAlgo('priority')">Priority Scheduling</button>
+        <button onclick="showAlgo('sjf')">SJF</button>
+        <button onclick="showAlgo('rr')">Round Robin</button>
+      </div>
+    </section>
+    <section id="algo-details" class="centered-section" style="display:none; position: relative;">
+      <button class="back-btn" onclick="backToMenu()">&larr; Back</button>
+      <div id="algo-content"></div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; Operating Systems</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
